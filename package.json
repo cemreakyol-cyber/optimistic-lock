@@ -1,23 +1,33 @@
 {
   "name": "optimistic-lock",
   "version": "1.0.0",
-  "description": "",
+  "description": "Node.js, Express, PostgreSQL ve Sequelize kullanılarak geliştirilmiş optimistic locking örneği.",
   "main": "index.js",
   "scripts": {
-  "start": "node app.js",
-  "dev": "nodemon app.js"
-},
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
     "express": "^5.2.1",
+    "ioredis": "^5.11.1",
     "pg": "^8.21.0",
     "pg-hstore": "^2.3.4",
+    "redis": "^6.0.0",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cemreakyol-cyber/optimistic-lock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cemreakyol-cyber/optimistic-lock/issues"
+  },
+  "homepage": "https://github.com/cemreakyol-cyber/optimistic-lock#readme"
 }

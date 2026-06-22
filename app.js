@@ -1,6 +1,7 @@
 const express = require("express");
 const sequelize = require("./config/database");
 const Product = require("./models/Product");
+const { withSqliteForeignKeysOff } = require("sequelize/lib/dialects/sqlite/sqlite-utils");
 
 const app = express();
 
@@ -44,3 +45,26 @@ app.get("/products", async (req, res) => {
     res.status(500).json(error);
   }
 });
+const redis = require("redis");
+
+const client = redis.createClient({
+  url: "redis://localhost:6379",
+});
+
+async function testRedis() {
+  try {
+    await client.connect();
+    console.log("Valkey bağlantısı başarılı!");
+
+    await client.set("message", "Merhaba Valkey!");
+
+    const value = await client.get("message");
+    console.log("Kaydedilen veri:", value);
+
+    await client.quit();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+testRedis();
